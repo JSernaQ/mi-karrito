@@ -3,6 +3,11 @@ import { Routes } from '@angular/router';
 export const routes: Routes = [
   {
     path: '',
-    loadChildren: () => import('./tabs/tabs.routes').then((m) => m.routes),
+    loadComponent: () =>
+      import('./features/home/home.page').then((m) => m.HomePage),
+  },
+  {
+    path: '**',
+    redirectTo: '',
   },
 ];

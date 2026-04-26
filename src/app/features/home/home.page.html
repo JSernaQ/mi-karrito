@@ -1,0 +1,35 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>MiKarrito</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">MiKarrito</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-card class="setup-card">
+    <ion-card-header>
+      <ion-card-title>Setup tecnico inicial</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      Estructura base creada para empezar a construir la aplicacion.
+    </ion-card-content>
+  </ion-card>
+
+  <ion-list inset="true">
+    <ion-item>
+      <ion-label>Entorno actual</ion-label>
+      <ion-badge color="medium">{{ appEnv }}</ion-badge>
+    </ion-item>
+    <ion-item>
+      <ion-label>Supabase configurado</ion-label>
+      <ion-badge [color]="hasSupabaseConfig ? 'success' : 'warning'">
+        {{ hasSupabaseConfig ? 'Listo' : 'Pendiente' }}
+      </ion-badge>
+    </ion-item>
+  </ion-list>
+</ion-content>
