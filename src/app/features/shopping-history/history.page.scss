@@ -1,0 +1,19 @@
+.history-list {
+  overflow: hidden;
+}
+
+.history-row {
+  --min-height: 64px;
+}
+
+.history-row h3 {
+  font-size: 0.92rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.history-row p {
+  font-size: 0.8rem;
+  color: var(--app-subtitle);
+  font-weight: 500;
+}

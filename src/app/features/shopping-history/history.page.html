@@ -1,0 +1,57 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title class="large">Historial</ion-title>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-segment [value]="view" (ionChange)="onViewChange($event.detail.value)">
+      <ion-segment-button value="lists">Compras</ion-segment-button>
+      <ion-segment-button value="prices">Precios</ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="shell">
+    @if (loading) {
+      <p class="feedback">Cargando historial...</p>
+    } @else if (errorMessage) {
+      <p class="feedback error">{{ errorMessage }}</p>
+    } @else if (view === 'lists') {
+      @if (!closedLists.length) {
+        <div class="empty-state">
+          <svg lucideArchive aria-hidden="true"></svg>
+          <p>Aún no hay compras cerradas.</p>
+        </div>
+      } @else {
+        <ion-list class="history-list">
+          @for (list of closedLists; track list.id) {
+            <ion-item class="history-row">
+              <ion-label>
+                <h3>{{ list.name }}</h3>
+                <p>{{ list.shoppingDate }} · Total: ${{ list.realTotal ?? 0 | number: '1.0-2' }}</p>
+              </ion-label>
+            </ion-item>
+          }
+        </ion-list>
+      }
+    } @else {
+      @if (!priceHistory.length) {
+        <div class="empty-state">
+          <svg lucideTrendingDown aria-hidden="true"></svg>
+          <p>No hay historial de precios.</p>
+        </div>
+      } @else {
+        <ion-list class="history-list">
+          @for (entry of priceHistory; track entry.id) {
+            <ion-item class="history-row">
+              <ion-label>
+                <h3>{{ entry.purchaseDate }}</h3>
+                <p>Cantidad: {{ entry.quantity }} · Precio: ${{ entry.price | number: '1.0-2' }}</p>
+              </ion-label>
+            </ion-item>
+          }
+        </ion-list>
+      }
+    }
+  </div>
+</ion-content>

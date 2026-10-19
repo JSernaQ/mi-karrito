@@ -1,0 +1,19 @@
+.lists-block {
+  overflow: hidden;
+}
+
+.list-item {
+  --min-height: 68px;
+}
+
+.list-item h2 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.list-item p {
+  font-size: 0.8rem;
+  color: var(--app-subtitle);
+  font-weight: 500;
+}

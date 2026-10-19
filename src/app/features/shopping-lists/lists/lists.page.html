@@ -1,0 +1,46 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title class="large">Mis listas</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="goToNewList()" fill="clear" size="small">
+        <svg lucidePlus slot="icon-only" width="18" height="18" aria-hidden="true"></svg>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-segment [value]="filter" (ionChange)="onFilterChange($event.detail.value)">
+      <ion-segment-button value="active">Activas</ion-segment-button>
+      <ion-segment-button value="closed">Cerradas</ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="shell">
+  @if (loading) {
+    <p class="feedback">Cargando listas...</p>
+  } @else if (errorMessage) {
+    <p class="feedback error">{{ errorMessage }}</p>
+  } @else if (!filteredLists.length) {
+    <div class="empty-state">
+      <svg lucideList aria-hidden="true"></svg>
+      <p>No hay listas en este estado.</p>
+      <ion-button fill="outline" size="small" (click)="goToNewList()">Crear lista</ion-button>
+    </div>
+  } @else {
+    <ion-list class="lists-block">
+      @for (list of filteredLists; track list.id) {
+        <ion-item button detail="true" (click)="openList(list.id)" class="list-item">
+          <ion-label>
+            <h2>{{ list.name }}</h2>
+            <p>{{ list.shoppingDate }}</p>
+          </ion-label>
+          <ion-badge slot="end" [color]="list.status === 'active' ? 'primary' : 'success'">
+            {{ list.status === 'active' ? 'Activa' : 'Cerrada' }}
+          </ion-badge>
+        </ion-item>
+      }
+    </ion-list>
+  }
+  </div>
+</ion-content>

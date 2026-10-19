@@ -1,0 +1,79 @@
+.auth-content {
+  --background: var(--app-surface-alt);
+}
+
+.auth-shell {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  max-width: 400px;
+  margin: 0 auto;
+  text-align: center;
+  animation: authFadeUp 420ms ease-out;
+}
+
+.brand-logo {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: var(--ion-color-primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  margin: 4px 0 0;
+  color: var(--app-title);
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.auth-subtitle {
+  margin: 0 0 8px;
+  color: var(--app-subtitle);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+ion-card {
+  margin: 0;
+  width: 100%;
+  border-radius: 14px;
+}
+
+ion-card-title {
+  font-size: 1.05rem;
+}
+
+ion-item {
+  --background: var(--app-surface-muted);
+  --border-color: var(--app-border);
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.message-text {
+  display: block;
+  margin: 10px 2px 0;
+  font-size: 0.85rem;
+  text-align: left;
+}
+
+@keyframes authFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

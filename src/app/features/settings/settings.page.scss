@@ -1,0 +1,30 @@
+.settings-list {
+  overflow: hidden;
+}
+
+.settings-icon {
+  width: 21px;
+  height: 21px;
+  color: var(--app-subtitle);
+  flex-shrink: 0;
+}
+
+.account-row {
+  --min-height: 64px;
+}
+
+.account-row h2 {
+  font-size: 0.92rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.account-row p {
+  font-size: 0.82rem;
+  color: var(--app-subtitle);
+  font-weight: 500;
+}
+
+.signout-btn {
+  margin-top: 8px;
+}

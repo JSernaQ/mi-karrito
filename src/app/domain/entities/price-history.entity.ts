@@ -6,6 +6,7 @@ export interface PriceHistory {
   shoppingListItemId: string;
   price: number;
   quantity: number;
+  supermarket: string;
   purchaseDate: string;
   createdAt: string;
 }

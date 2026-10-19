@@ -1,0 +1,68 @@
+<ion-content [fullscreen]="true" class="auth-content ion-padding">
+  <section class="auth-shell">
+    <div class="brand-logo">
+      <span>MK</span>
+    </div>
+    <h1>MiKarrito</h1>
+    <p class="auth-subtitle">Crea tu cuenta y empieza a comprar mejor.</p>
+
+    <ion-card>
+    <ion-card-header>
+      <ion-card-title>Crear cuenta</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-item>
+        <ion-label position="stacked">Correo</ion-label>
+        <ion-input
+          type="email"
+          [(ngModel)]="email"
+          autocomplete="email"
+          placeholder="tu@correo.com"
+        ></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Contraseña</ion-label>
+        <ion-input
+          type="password"
+          [(ngModel)]="password"
+          autocomplete="new-password"
+          placeholder="Mínimo 6 caracteres"
+        ></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Confirmar contraseña</ion-label>
+        <ion-input
+          type="password"
+          [(ngModel)]="confirmPassword"
+          autocomplete="new-password"
+          placeholder="Repite tu contraseña"
+        ></ion-input>
+      </ion-item>
+
+      @if (errorMessage) {
+        <ion-text color="danger" class="message-text">{{ errorMessage }}</ion-text>
+      }
+
+      @if (successMessage) {
+        <ion-text color="success" class="message-text">{{ successMessage }}</ion-text>
+      }
+
+      <ion-button expand="block" (click)="submit()" [disabled]="loading">
+        {{ loading ? 'Creando cuenta...' : 'Crear cuenta' }}
+      </ion-button>
+
+      <ion-button
+        expand="block"
+        fill="outline"
+        routerLink="/auth/login"
+        [disabled]="loading"
+      >
+        Ya tengo cuenta
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+  </section>
+</ion-content>

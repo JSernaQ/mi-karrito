@@ -1,35 +1,72 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>MiKarrito</ion-title>
+    <ion-title class="large">MiKarrito</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">MiKarrito</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <div class="shell">
+    @if (loading) {
+      <p class="feedback">Cargando...</p>
+    } @else {
+      @if (activeList) {
+          <div class="active-list-card" (click)="goToList(activeList.id)">
+          <div class="active-list-header">
+            <span class="active-list-label">Compra activa</span>
+            <svg lucideChevronRight class="active-list-arrow" aria-hidden="true"></svg>
+          </div>
+          <strong class="active-list-name">{{ activeList.name }}</strong>
+          <div class="active-list-meta">
+            <span>{{ activeList.shoppingDate }}</span>
+          </div>
+        </div>
+      }
 
-  <ion-card class="setup-card">
-    <ion-card-header>
-      <ion-card-title>Setup tecnico inicial</ion-card-title>
-    </ion-card-header>
-    <ion-card-content>
-      Estructura base creada para empezar a construir la aplicacion.
-    </ion-card-content>
-  </ion-card>
+      <div class="quick-grid">
+        <button class="quick-btn" (click)="goToNewList()">
+          <div class="quick-btn-icon" style="background: rgba(46, 106, 79, 0.12);">
+            <svg lucidePlus style="color: var(--ion-color-primary);" width="20" height="20" aria-hidden="true"></svg>
+          </div>
+          <span>Nueva lista</span>
+        </button>
 
-  <ion-list inset="true">
-    <ion-item>
-      <ion-label>Entorno actual</ion-label>
-      <ion-badge color="medium">{{ appEnv }}</ion-badge>
-    </ion-item>
-    <ion-item>
-      <ion-label>Supabase configurado</ion-label>
-      <ion-badge [color]="hasSupabaseConfig ? 'success' : 'warning'">
-        {{ hasSupabaseConfig ? 'Listo' : 'Pendiente' }}
-      </ion-badge>
-    </ion-item>
-  </ion-list>
+        <button class="quick-btn" (click)="goToProducts()">
+          <div class="quick-btn-icon" style="background: rgba(217, 135, 63, 0.12);">
+            <svg lucidePackage style="color: var(--ion-color-secondary);" width="20" height="20" aria-hidden="true"></svg>
+          </div>
+          <span>Productos</span>
+        </button>
+
+        <button class="quick-btn" (click)="goToHistory()">
+          <div class="quick-btn-icon" style="background: rgba(108, 122, 110, 0.12);">
+            <svg lucideArchive style="color: var(--app-subtitle);" width="20" height="20" aria-hidden="true"></svg>
+          </div>
+          <span>Historial</span>
+        </button>
+      </div>
+
+      @if (!activeList && closedCount === 0) {
+        <div class="welcome-card">
+          <strong>Bienvenido a MiKarrito</strong>
+          <p>Crea tu primera lista de compras y empieza a controlar tu gasto.</p>
+          <ion-button fill="outline" size="small" (click)="goToNewList()">
+            Crear lista
+          </ion-button>
+        </div>
+      }
+
+      @if (closedCount > 0) {
+        <div class="stats-row">
+          <div class="stat-card">
+            <span class="stat-value">{{ closedCount }}</span>
+            <span class="stat-label">Compras<br/>cerradas</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">${{ monthlyTotal | number: '1.0-0' }}</span>
+            <span class="stat-label">Gastado<br/>este mes</span>
+          </div>
+        </div>
+      }
+    }
+  </div>
 </ion-content>

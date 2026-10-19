@@ -16,6 +16,7 @@ export const supabase = createClient(
       persistSession: true,
       autoRefreshToken: true,
       detectSessionInUrl: false,
+      lock: async (_name, _acquireTimeout, operation) => operation(),
     },
   },
 );

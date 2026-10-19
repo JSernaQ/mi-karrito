@@ -1,0 +1,23 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title class="large">Ajustes</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="shell">
+    <ion-list class="settings-list">
+      <ion-item class="account-row">
+        <svg lucideUser slot="start" class="settings-icon" aria-hidden="true"></svg>
+        <ion-label>
+          <h2>Cuenta</h2>
+          <p>{{ userEmail || 'Sin sesión' }}</p>
+        </ion-label>
+      </ion-item>
+    </ion-list>
+
+    <ion-button expand="block" fill="outline" color="danger" (click)="signOut()" class="signout-btn">
+      Cerrar sesión
+    </ion-button>
+  </div>
+</ion-content>
